@@ -163,7 +163,7 @@ l131,3,7.7,printed,1,
 l131,3,8.1,printed,1,a b c d
 l131,3,8.2,printed,1,a b c d
 l131,4,2.1,printed,1,
-l131,5,3.1,printed,2,a b c
+l131,5,3.1,printed,1,
 l131,5,4.1,printed,1,
 l131,5,4.2,printed,1,
 l131,6,4.1,printed,1,
@@ -177,18 +177,18 @@ l131,9,3.2,printed,1,
 l131,10,2.1,printed,1,
 l131,11,3.1,printed,1,
 l131,11,4.1,printed,1,
-l131,12,3.1,printed,2,a i ii iii iv
+l131,12,3.1,printed,1,
 l131,12,4.1,printed,1,a i ii b
 l131,13,3.1,printed,1,
-l131,14,3.1,printed,2,
-l131,14,4.1,printed,2,a b c d i ii
+l131,14,3.1,printed,1,
+l131,14,4.1,printed,1,a b c d
 l131,14,4.2,printed,1,
 l131,14,4.3,printed,1,
 l131,14,4.4,printed,1,
 l131,14,4.5,printed,1,
 l131,14,4.6,printed,1,
 l131,15,3.1,printed,1,
-l131,16,5,printed,2,
+l131,16,5,printed,1,
 l131,16,6.1,printed,1,a b
 l131,16,7.1,printed,1,a b c d e f g h i j
 l131,16,9,printed,1,
@@ -292,7 +292,7 @@ ps114,,12,printed,1,1 2 a 3
 ps114,,13,printed,1,1 2 a b c
 ps114,,14,printed,1,
 ps114,,15,printed,1,1 2 3
-ps114,,16,printed,1,1 2
+ps114,,16,printed,1,1 2 3
 ps114,,17,printed,1,1 2 3 a b c 4
 ps114,,18,printed,1,
 ps114,,19,printed,1,a b
@@ -380,7 +380,7 @@ s1,,2.9,printed,1,
 s1,,2.10.1,printed,1,
 s1,,2.11,printed,1,
 s1,,2.12,printed,1,a b i ii iii iv
-s1,,2.13,printed,1,
+s1,,2.13,printed,1,1 2
 s1,,2.14,printed,1,
 s1,,3.1,printed,1,
 s1,,7.4,printed,1,
@@ -408,7 +408,7 @@ s5868,,4.3.2,printed,1,a i ii b iii
 s5868,,4.5,printed,1,
 s5868,,4.6,printed,1,
 s5868,,4.7,printed,1,a b c
-s5868,,6.1,printed,1,
+s5868,,6.1,printed,1,1 2 3 4 5 6 7 8
 s5868,,6.2,printed,1,i ii iii iv v vi vii
 s5868,,6.3,printed,1,i ii iii iv
 s5868,,6.4,printed,1,i ii iii iv

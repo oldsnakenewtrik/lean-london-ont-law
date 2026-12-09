@@ -18,9 +18,46 @@
   const csvField = s => /[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s);
   const csvRow = a => a.map(csvField).join(',');
 
+  // Some pages number paragraphs with list markup (<ol>) instead of typed text, so the
+  // numbers a reader sees, such as S-1 section 2.13 (1) and (2), are not in the text itself.
+  // They are written out here as (1), (a) or (i), so the label checks can read them.
+  // The style the reader sees comes from the list's type attribute, except that the City's
+  // style sheet shows a list inside another list as a, b, c and a third level as i, ii, iii.
+  // Those two rules are checked against the live style sheet before anything is read.
+  const LIST_RULES = { '.node__content ol ol': 'lower-latin', '.node__content ol ol ol': 'lower-roman' };
+  const found = {};
+  for (const ss of document.styleSheets) {
+    let rules; try { rules = ss.cssRules; } catch (e) { continue; }
+    const walk = rs => { for (const r of rs) { if (r.cssRules && !r.selectorText) walk(r.cssRules); else if (r.selectorText && /\bol\b/.test(r.selectorText) && r.style && r.style.listStyleType) found[r.selectorText] = r.style.listStyleType; } };
+    walk(rules);
+  }
+  for (const [sel, v] of Object.entries(LIST_RULES)) if (found[sel] !== v) throw new Error(`list style rule changed: ${sel} is ${found[sel]}`);
+  const roman = n => [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']]
+    .reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, '');
+  const letters = n => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 + n % 26) + s; n = Math.floor(n / 26); } return s; };
+  const marker = (ol, n) => {
+    let depth = 0; for (let e = ol; e; e = e.parentElement && e.parentElement.closest('ol')) depth++;
+    const style = depth >= 3 ? 'i' : depth === 2 ? 'a' : (ol.getAttribute('type') || '1');
+    if (ol.hasAttribute('reversed')) throw new Error('reversed list');
+    const s = { '1': String(n), a: letters(n), A: letters(n).toUpperCase(), i: roman(n), I: roman(n).toUpperCase() }[style];
+    if (s === undefined) throw new Error('unknown list type ' + style);
+    return '(' + s + ') ';
+  };
+
   // Visible text of an element, one line per block.
   const textOf = el => {
     const c = el.cloneNode(true);
+    c.querySelectorAll('ol').forEach(ol => {
+      let n = parseInt(ol.getAttribute('start') || '1', 10);
+      for (const li of ol.children) {
+        if (li.tagName !== 'LI') continue;
+        if (li.hasAttribute('value')) n = parseInt(li.getAttribute('value'), 10);
+        const f = li.firstChild;
+        if (f && f.nodeType === 3) f.textContent = f.textContent.replace(/^\s+/, '');
+        li.prepend(marker(ol, n));
+        n++;
+      }
+    });
     c.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
     c.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,tr,div').forEach(b => b.append('\n'));
     c.querySelectorAll('td,th').forEach(b => b.append(' | '));
@@ -98,16 +135,19 @@
   // A heading is a line that starts with a section number such as 3, 3.1 or 4.8.6.
   const HEAD = /^(\d+(?:\.\d+)*)(?:\.(?=\s|\(|$)|(?=\s|\(|$))/;
   // Lines of the main body (before the first schedule heading) or of one numbered schedule.
+  // In the Business Licensing By-law a schedule can be followed by "Regulations pertaining to
+  // Schedule N", made by the Licence Manager and numbered from 1 again. Those end the schedule.
+  const REG = /^Regulations? pertaining to Schedule/i;
   const region = (slug, sched) => {
     const lines = pages[slug].body.split('\n');
     if (!sched) {
-      const k = lines.findIndex(l => /^SCHEDULE\b/i.test(l.trim()));
+      const k = lines.findIndex(l => /^SCHEDULE\b/i.test(l.trim()) || REG.test(l.trim()));
       return k < 0 ? lines : lines.slice(0, k);
     }
     const a = lines.findIndex(l => new RegExp('^SCHEDULE\\s*["“]?' + sched + '["”]?(\\s|–|-|$)', 'i').test(l.trim()));
     if (a < 0) return null;
     const rest = lines.slice(a + 1);
-    const b = rest.findIndex(l => { const m = l.trim().match(/^SCHEDULE\s*["“]?(\d+)/i); return m && m[1] !== String(sched); });
+    const b = rest.findIndex(l => { const t = l.trim(), m = t.match(/^SCHEDULE\s*["“]?(\d+)/i); return (m && m[1] !== String(sched)) || REG.test(t); });
     return b < 0 ? rest : rest.slice(0, b);
   };
   // How many sections carry the number, and the paragraph labels printed before the next section.
@@ -211,7 +251,7 @@
   const repealedBy = {};
   for (const [slug, p] of Object.entries(pages)) {
     for (const s of p.body.split(/(?<=[.;:])\s+|\n/)) {
-      if (!/repeal/i.test(s) || !/hereby|are repealed|is repealed/i.test(s)) continue;
+      if (!/repeal/i.test(s) || !/hereby|are repealed|is repealed|shall be repealed/i.test(s)) continue;
       for (const m of s.match(NUMRE) || []) {
         const n = normNum(m);
         if (n !== normNum(p.number)) (repealedBy[n] = repealedBy[n] || new Set()).add(normNum(p.number) || slug);

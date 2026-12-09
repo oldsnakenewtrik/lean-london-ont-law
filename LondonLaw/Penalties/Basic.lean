@@ -10,10 +10,13 @@ and writes them here.
 
 Labels are coded as natural numbers: a numeral keeps its value (below 1000) and a letter
 label `s` becomes `1000 + v(s)`, where `v` is the bijective base-27 value with `a = 1`.
-The code is injective, so equality of codes is equality of labels.
+`amps_check.py` rejects any other spelling, including numerals with a leading zero, so the
+code is injective on the labels it accepts and equality of codes is equality of labels.
 
 A citation *resolves* when its section is printed once and every paragraph label it names
-is printed in that section. It is *ambiguous* when the labels are printed but the number is
+is printed in that section. The labels of a section are one pooled list: a label printed
+under a lettered paragraph, such as the `ii` in `(c)(ii)`, counts as printed in the
+section, and the order in which labels nest is not checked. It is *ambiguous* when the labels are printed but the number is
 printed as more than one section. Resolution is a statement about the posted text. It does
 not say that the paragraph describes the offence named in the schedule. `YardLot` and
 `Ventilation`, and `data/amps-wording-review.csv`, show citations that resolve to the wrong

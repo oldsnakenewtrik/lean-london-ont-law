@@ -28,7 +28,7 @@ class LabelCode(unittest.TestCase):
         self.assertNotEqual(amps_check.label_code('ii'), amps_check.label_code('b'))
 
     def test_rejects_unexpected_labels(self):
-        for bad in ['A', '1a', '', '(a)', '1000']:
+        for bad in ['A', '1a', '', '(a)', '1000', '01', '007', 'é', '²']:
             with self.assertRaises(ValueError):
                 amps_check.label_code(bad)
 
@@ -39,15 +39,20 @@ class Results(unittest.TestCase):
         self.results = amps_check.evaluate(groups)
         self.verdict = {(r[2]['p']['amps_schedule'], r[2]['p']['row'], r[2]['p']['paragraphs']): r[3]
                         for r in self.results}
+        self.verdict_by_row = {}
+        for r in self.results:
+            k = (r[2]['p']['amps_schedule'], r[2]['p']['row'])
+            if self.verdict_by_row.get(k, 'resolves') == 'resolves':
+                self.verdict_by_row[k] = r[3]
 
     def test_counts(self):
         self.assertEqual(len(self.results) + len(self.blank), len(self.provisions))
         verdicts = [r[3] for r in self.results]
         self.assertEqual(len(self.blank), 2)
         self.assertEqual(verdicts.count('no_text'), 0)
-        self.assertEqual(verdicts.count('unresolved'), 30)
-        self.assertEqual(verdicts.count('ambiguous'), 8)
-        self.assertEqual(verdicts.count('resolves'), len(self.results) - 38)
+        self.assertEqual(verdicts.count('unresolved'), 28)
+        self.assertEqual(verdicts.count('ambiguous'), 3)
+        self.assertEqual(verdicts.count('resolves'), len(self.results) - 31)
 
     def test_rows_are_unique_keys(self):
         # Item numbers repeat in Schedule A-17, but rows don't. A row can hold several citations.
@@ -69,6 +74,21 @@ class Results(unittest.TestCase):
         self.assertEqual(v[('A-20', '1', '')], 'resolves')         # PW-2 text read from the page
         self.assertEqual(v[('A-10', '14', '')], 'ambiguous')       # PH-4 prints 3.14 twice
         self.assertEqual(v[('A-28', '4', 'i')], 'resolves')        # "8 (a)-(i)" expanded
+        self.assertEqual(v[('A-22', '21', '1')], 'resolves')       # S-1 2.13(1), numbered by list markup
+        self.assertEqual(v[('A-22', '22', '2')], 'resolves')       # S-1 2.13(2)
+        self.assertEqual(v[('A-5', '65', '')], 'resolves')         # Schedule 5 s. 3.1; the second 3.1 is in a Regulation
+        self.assertEqual(v[('A-5', '107', '')], 'resolves')        # Schedule 16 s. 5.0
+
+    def test_wording_review(self):
+        with open(ROOT / 'data/amps-wording-review.csv', newline='') as f:
+            rows = {(r['amps_schedule'], r['row']): r for r in csv.DictReader(f)}
+        for k, r in rows.items():
+            self.assertEqual(self.verdict_by_row[k], 'resolves', k)   # only citations that pass the number check
+            self.assertEqual(amps_check.WORDING_KINDS[r['kind']], r['wrong_column'], k)
+        self.assertEqual(rows[('A-6', '87')]['kind'], 'reversed_duty')       # "Fail to disconnect service"
+        self.assertEqual(rows[('A-4', '6')]['kind'], 'wrong_measure')        # 122 cm height read as depth
+        self.assertEqual(rows[('A-5', '116')]['wrong_column'], 'provision')  # rotated letters in Sch. 18 s. 6.3
+        self.assertEqual(sum(r['wrong_column'] == 'wording' for r in rows.values()), 9)
 
     def test_generated_files_match(self):
         outputs = amps_check.generate()

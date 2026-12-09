@@ -1,5 +1,34 @@
 # Corrections
 
+## Third release, December 9, 2026
+
+Two more AI agents audited the earlier releases with the prompt in [AUDIT.md](../AUDIT.md). The second audit, dated December 8, read the first release. The third, dated December 9, read the second release and reproduced its data byte for byte. Both confirmed the main findings. Each new claim below was checked against the City's pages before it was accepted. One claim didn't hold up: the second audit said Part 2 of the Fence By-law PS-6 runs 2.1 to 2.4, but the page prints a 2.5, "Hinder or Obstruct".
+
+**Numbers that changed**
+
+| | Second release | This release | Why |
+| --- | ---: | ---: | --- |
+| Citations that miss | 30 | 28 | Streets By-law 2.13 numbers its paragraphs (1) and (2) with list markup. The extractor dropped list numbers and now writes them out. A-22 items 21 and 22 resolve. |
+| Citations to a number printed twice | 8 | 3 | In Business Licensing Schedules 5, 12, 14 and 16, the second copy is in the "Regulations pertaining to Schedule N" that follow the schedule. Those are Licence Manager regulations, numbered from 1 again. Schedules now end where they begin. |
+| Citations that resolve | 1,020 | 1,022 | The two Streets citations. The prose and the results file now give the same split: 1,019 to a number printed once, 3 to a number printed twice. |
+| Rows that cite the wrong paragraph | 32 clear, 2 weaker | 34 clear, 4 weaker | A-6 item 114 cites the dining room rule for combined dining space, and A-28 item 4 cites 16 provisions that aren't about its offence. A-6 item 113 and A-28 item 1 are weaker cases. |
+| Rows whose wording misstates the rule | not counted | 9 | Four reversed duties in A-6, four different conditions in A-17 and A-28, and the depth-for-height measure in A-4 item 6. |
+
+**New findings:** the nine wording errors above, now a finding of their own. Housekeeping items in Property Standards ss. 4.2.2 and 4.8.11, the Sign By-law ss. 4.3.1, 4.7.1 and 6.6.3, Swimming Pool Fence s. 3.12(b), Business Licensing Schedule 8 s. 6.1(d), Open Air Burning s. 11.2, the mislabelled heading on the Fees and Charges page, and the "refuge" and "portable" misspellings in Schedule A-6.
+
+**Repository fixes:**
+
+- The extractor writes out list numbers as (1), (a) or (i), following each list's type, start and nesting and the City's style sheet. It checks the style sheet first and stops if it has changed.
+- The repeal search also reads "shall be repealed". That adds PS-113 and A.-7753-259 to the repealed numbers. No other page names them.
+- `label_code` rejects a numeral with a leading zero, so "01" and "1" can't share a code.
+- The wording review has two new columns: `kind`, saying what is wrong, and `wrong_column`, saying whether the citation or the wording is wrong. A reviewed row must have every one of its citations resolve.
+- The repeal review gives the Fees and Charges heading its own class, `label_error`, instead of calling it a title.
+- `Idling.lean` models the exception for passengers boarding or leaving a transit vehicle, which has no time limit. The note gives the full definition of transit vehicle.
+- `StaleReferences.lean` records each citation with the citing by-law and clause, and proves its facts about that record. It says which current numbers it knows, and that the PH-8 wording's first appearance isn't dated.
+- `YardLot.lean` says that its matches are matches of subject, and proves that item 6 names the right measure as the wrong dimension. `Signs.lean` lists the exceptions it leaves out.
+- The yard-and-lot note no longer guesses how the offset arose, and the README says the PH-8 repeal predates the Business Licensing By-law instead of saying when the clause was written.
+- The README and notes describe the index as 75 entries plus one consolidated page, add AMPS ss. 3.3(e), 5.12, 6.13, 5.14 and 6.14 to "How to read these findings", and note that a section's labels are pooled without checking how they nest.
+
 ## Second release, December 9, 2026
 
 An independent AI agent audited the first release with the prompt in [AUDIT.md](../AUDIT.md) on December 8, 2026. It confirmed findings 2 to 6 of that release and that the data reproduced from london.ca. It also found errors and gaps. Each one below was checked against the City's pages before it was accepted.
