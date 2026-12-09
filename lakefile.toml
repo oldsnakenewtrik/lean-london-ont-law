@@ -1,0 +1,6 @@
+name = "lean-london-law"
+version = "0.1.0"
+defaultTargets = ["LondonLaw"]
+
+[[lean_lib]]
+name = "LondonLaw"

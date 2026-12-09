@@ -1,0 +1,46 @@
+{
+  "source": "https://london.ca/by-laws",
+  "retrieved": "2026-12-09",
+  "amps_consolidation": "June 23, 2026",
+  "designated_bylaws": 31,
+  "schedules": 29,
+  "penalty_rows": 1031,
+  "rows_with_no_provision": 2,
+  "provision_citations": 1050,
+  "target_text_not_posted": 0,
+  "checked": 1050,
+  "resolve": 1012,
+  "resolve_after_notation_normalization": 15,
+  "cells_read_with_a_correction": 1,
+  "unresolved": 30,
+  "section_number_printed_more_than_once": 8,
+  "unresolved_rows": 30,
+  "unresolved_by_finding": {
+    "paragraph_absent": 24,
+    "paragraph_unnumbered": 2,
+    "section_absent": 3,
+    "section_unnumbered": 1
+  },
+  "unresolved_by_bylaw": {
+    "CP-24": 9,
+    "L.-130-71": 10,
+    "L.-131-16": 1,
+    "PH-12": 1,
+    "PW-15": 1,
+    "S-1": 2,
+    "S.-5868-183": 6
+  },
+  "resolving_but_wrong_paragraph_found_by_reading": {
+    "clear": 32,
+    "weak": 2
+  },
+  "sections_in_inventory": 449,
+  "repeal_references": 16,
+  "repeal_references_by_classification": {
+    "history": 2,
+    "repeal_clause": 6,
+    "stale": 4,
+    "stale_with_successor_clause": 3,
+    "transition": 1
+  }
+}

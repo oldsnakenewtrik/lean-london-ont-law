@@ -1,0 +1,35 @@
+amps_schedule,row,item,cited,strength,printed_at_cited,subject_printed_at,found_by
+A-2,9,9,10(1)(c),clear,parking in front of a driveway or lane,9(1)(c),independent audit
+A-2,11,11,10(1)(d),clear,parking near a fire hydrant,9(1)(d),independent audit
+A-4,12,12,3.12,clear,contravening a work order,3.11,first release
+A-4,13,13,3.13,clear,administrative regulations,3.12,first release
+A-5,50,50,"Schedule 3, 7.7",clear,the attendant's own prohibition on contact,"Schedule 3, 7.6",independent audit
+A-5,57,57,"Schedule 3, 8.2(b)",clear,services within view of the entertainment area,"Schedule 3, 8.2(a)",independent audit
+A-5,76,76,"Schedule 8, 6.1(a)",clear,yearly criminal record check,not printed; 6.1(b) refers to a registry under 6.1(a),independent audit
+A-5,116,116,"Schedule 18, 6.3(b)",clear,identity check,"Schedule 18, 6.3(c)",independent audit
+A-5,117,117,"Schedule 18, 6.3(b)",clear,identity check,"Schedule 18, 6.3(c)",independent audit
+A-5,118,118,"Schedule 18, 6.3(c)",clear,person who appears to be under 18,"Schedule 18, 6.3(d)",independent audit
+A-5,119,119,"Schedule 18, 6.3(c)",clear,person who appears to be under 18,"Schedule 18, 6.3(d)",independent audit
+A-5,120,120,"Schedule 18, 6.3(d)",clear,person who appears intoxicated,"Schedule 18, 6.3(b)",independent audit
+A-5,121,121,"Schedule 18, 6.3(d)",clear,person who appears intoxicated,"Schedule 18, 6.3(b)",independent audit
+A-6,68,68,4.5.8.2,clear,handrails on both sides of wide stairs,4.5.8.1,independent audit
+A-6,94,94,4.8.6(a),weak,free-flow area of openings,the unlettered opening sentence of 4.8.6,independent audit
+A-6,95,95,4.8.6(c),clear,mechanical ventilation,4.8.6 a),first release
+A-6,96,96,4.8.6(d),clear,washroom natural ventilation,4.8.6 b),first release
+A-6,97,97,4.8.6(e),clear,washroom mechanical alternative,4.8.6 c),first release
+A-6,98,98,4.8.6(f),clear,attic and roof vents,4.8.6 d),first release
+A-6,99,99,4.8.6(g),clear,vent types,4.8.6 e),first release
+A-6,100,100,4.8.6(h),clear,crawl space,4.8.6 f),first release
+A-6,101,101,4.8.6(i),clear,multi-unit service rooms,4.8.6 g),first release
+A-6,107,107,4.8.9(b),clear,potable hot and cold water,4.8.9 d),independent audit
+A-6,108,108,4.8.9(c),clear,the sink is maintained,4.8.9 e),independent audit
+A-6,109,109,4.8.9(d),clear,outlets for refrigerator and stove,4.8.9 f),independent audit
+A-17,24,23,3.1(6),clear,driving off a roadway or parking area,3.1(8); item 25 repeats the wording and cites (8),independent audit
+A-17,100,97,4.1(6),clear,a gathering that obstructs traffic,4.1(5),independent audit
+A-17,152,149,3.1(8),clear,driving or parking at night,3.1(7),independent audit
+A-17,153,150,3.1(8),clear,driving or parking at night,not printed in PR-2,independent audit
+A-19,10,10,6.9,clear,fees are non-refundable,6.8,independent audit
+A-19,11,11,6.9,clear,fees are non-refundable,6.8,independent audit
+A-19,78,78,"Schedule 2, 2.8(a)",clear,owner plate fixed to the trunk,not printed; item 79 cites the plate rule as 2.8(b),independent audit
+A-22,31,31,8.3(b),clear,removing snow moved in breach of (a),8.3(a),independent audit
+A-28,6,6,22,weak,discharging in breach of permit conditions,16(2),independent audit

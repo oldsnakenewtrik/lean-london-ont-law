@@ -1,0 +1,19 @@
+name: Verify
+on: [push, pull_request]
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+      - name: Run generator tests
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+      - name: Reproduce generated proofs and results from the data
+        run: python3 tools/amps_check.py --check
