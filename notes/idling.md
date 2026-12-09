@@ -8,4 +8,4 @@
 - **Penalties.** On conviction, $50 to $5,000 for a person and $50 to $10,000 for a corporation (ss. 4.3, 4.4). [AMPS Schedule A-2](https://london.ca/by-laws/administrative-monetary-penalty-system-amps-law-54), items 68 and 69, sets a $65 administrative penalty for s. 3.1 and s. 3.3.
 - **s. 4.7** ends "be liable to pay the City an Administrative Monetary Penalty System". The word "Penalty" was probably meant.
 
-The temperature exemption has no time limit, so on a cold winter day the by-law sets no idling limit at all for an ordinary car. [LondonLaw/Idling.lean](../LondonLaw/Idling.lean) proves the closed 5°C to 27°C range and the three transit cases. It models only the temperature and transit rules.
+The temperature exemption has no time limit, so on a cold winter day the by-law sets no idling limit at all for an ordinary car. [LondonLaw/Idling.lean](../LondonLaw/Idling.lean) encodes the limits as read from the text and checks the closed 5°C to 27°C range and the three transit cases. It models only the temperature and transit rules.

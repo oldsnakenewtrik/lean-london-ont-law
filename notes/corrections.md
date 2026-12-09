@@ -1,5 +1,9 @@
 # Corrections
 
+## After the third release, December 9, 2026
+
+The README gave Lean more credit than it has earned. An outside critique of recent Lean "formalizations" of law made three points: they store the law as data rather than meaning, their theorems are structural checks, and the problems were found by language models, not by Lean. The first two are accurate for this project, and so is the core of the third: Lean found nothing. The missing citations came from the extraction script and the checker, and the wrong paragraphs and wording errors came from reading by people and AI agents. The README now says so in a section called "What Lean does and doesn't do", its title no longer says "in Lean 4", and the findings link to "Lean checks" rather than "Lean proofs". The notes describe each Lean file as checking facts typed in from the texts. No finding or count changed.
+
 ## Third release, December 9, 2026
 
 Two more AI agents audited the earlier releases with the prompt in [AUDIT.md](../AUDIT.md). The second audit, dated December 8, read the first release. The third, dated December 9, read the second release and reproduced its data byte for byte. Both confirmed the main findings. Each new claim below was checked against the City's pages before it was accepted. One claim didn't hold up: the second audit said Part 2 of the Fence By-law PS-6 runs 2.1 to 2.4, but the page prints a 2.5, "Hinder or Obstruct".

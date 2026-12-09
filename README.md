@@ -1,10 +1,10 @@
-# London, Ontario law in Lean 4
+# London, Ontario by-law audit
 
-[Findings and source notes](notes/) · [Every penalty citation checked](data/amps-provisions.csv) · [The exceptions](results/amps-exceptions.csv) · [Reproduce the checks](#reproduce-the-checks) · [Audit it with an AI agent](AUDIT.md) · [Corrections](notes/corrections.md)
+[Findings and source notes](notes/) · [Every penalty citation checked](data/amps-provisions.csv) · [The exceptions](results/amps-exceptions.csv) · [What Lean does and doesn't do](#what-lean-does-and-doesnt-do) · [Reproduce the checks](#reproduce-the-checks) · [Audit it with an AI agent](AUDIT.md) · [Corrections](notes/corrections.md)
 
-London's penalty by-law prices about a thousand by-law offences. In the Sign By-law it charges $185 for an inflatable sign in Old East Village under section 10.4(i), but section 10.4 only runs from a) to e). In the Property Standards By-law it charges $400 for missing attic vents under 4.8.6(h), and paragraph h) is about crawl spaces. It also charges $400 to "Fail to disconnect" a tenant's heat or water, when the rule it cites forbids disconnecting them. Each mismatch can be traced from the posted texts, and the first two are backed by checked Lean proofs.
+London's penalty by-law prices about a thousand by-law offences. In the Sign By-law it charges $185 for an inflatable sign in Old East Village under section 10.4(i), but section 10.4 only runs from a) to e). In the Property Standards By-law it charges $400 for missing attic vents under 4.8.6(h), and paragraph h) is about crawl spaces. It also charges $400 to "Fail to disconnect" a tenant's heat or water, when the rule it cites forbids disconnecting them. Each mismatch can be checked against the City's own pages.
 
-This project checks **every provision cited in Schedules A-2 to A-30** of London's Administrative Monetary Penalty System (AMPS) By-law A-54 against the posted text of the 31 by-laws it covers, and examines a few by-laws clause by clause. It adapts [Lean Montréal Law](https://github.com/hristovassilev/lean-montreal-law) to what London publishes. Montréal publishes a bulk catalogue of 30,000 instruments. London publishes an index of about 75 consolidated by-laws as web pages, so this audit starts from the texts.
+This project checks **every provision cited in Schedules A-2 to A-30** of London's Administrative Monetary Penalty System (AMPS) By-law A-54 against the posted text of the 31 by-laws it covers, and examines a few by-laws clause by clause. The checking is done by a script that reads the City's pages, a checker that compares the citations with the text, and people and AI agents reading the two side by side. Lean 4 re-checks some of the counting, which is less than the name suggests: see [What Lean does and doesn't do](#what-lean-does-and-doesnt-do). The project started as an adaptation of [Lean Montréal Law](https://github.com/hristovassilev/lean-montreal-law) to what London publishes, an index of about 75 consolidated by-laws as web pages.
 
 This is the third release. Three independent audits of the earlier releases, run with the prompt in [AUDIT.md](AUDIT.md), found errors in both directions. [notes/corrections.md](notes/corrections.md) lists what changed.
 
@@ -40,23 +40,23 @@ A penalty notice must state "the contravention wording as listed in the attached
 
 ### 4. A Yard and Lot penalty table is one section out of step
 
-[Yard and Lot Maintenance By-law PW-15](https://london.ca/by-laws/yard-lot-maintenance-law-pw-15) prints prohibitions 3.1 to 3.13. Section 3.11 covers obstructing an officer *or attempting to*. [AMPS Schedule A-4](https://london.ca/by-laws/administrative-monetary-penalty-system-amps-law-54) gives "attempt to obstruct" its own item, numbered 3.12, and every later item is one number too high. Item 12 cites the section on work orders, item 13 cites the section on administrative regulations, and item 14 cites a section 3.14 that doesn't exist. A [Lean proof](LondonLaw/YardLot.lean) shows that lowering items 12 to 14 by one makes the subjects of all fourteen match. How the offset arose isn't established. [Details](notes/yard-lot.md)
+[Yard and Lot Maintenance By-law PW-15](https://london.ca/by-laws/yard-lot-maintenance-law-pw-15) prints prohibitions 3.1 to 3.13. Section 3.11 covers obstructing an officer *or attempting to*. [AMPS Schedule A-4](https://london.ca/by-laws/administrative-monetary-penalty-system-amps-law-54) gives "attempt to obstruct" its own item, numbered 3.12, and every later item is one number too high. Item 12 cites the section on work orders, item 13 cites the section on administrative regulations, and item 14 cites a section 3.14 that doesn't exist. With the subjects as typed in from the two texts, a [Lean check](LondonLaw/YardLot.lean) confirms that lowering items 12 to 14 by one makes all fourteen match. How the offset arose isn't established. [Details](notes/yard-lot.md)
 
 ### 5. Ventilation penalties run two letters ahead of the by-law
 
-[Property Standards By-law CP-24](https://london.ca/by-laws/property-standards-law-cp-24), s. 4.8.6, prints ventilation paragraphs a) to i). Schedule A-6 cites them as (c) to (k). Seven of the nine land on a printed paragraph about something else. The attic item (h) lands on crawl spaces, and the washroom item (f) lands on attics. The last two cite letters that aren't printed. Within the by-law itself, paragraph g) says the attic vents are "required by clause (c)". Clause (c) is mechanical ventilation of rooms. The attic rule is (f). [Lean proof](LondonLaw/Ventilation.lean) · [Details](notes/ventilation.md)
+[Property Standards By-law CP-24](https://london.ca/by-laws/property-standards-law-cp-24), s. 4.8.6, prints ventilation paragraphs a) to i). Schedule A-6 cites them as (c) to (k). Seven of the nine land on a printed paragraph about something else. The attic item (h) lands on crawl spaces, and the washroom item (f) lands on attics. The last two cite letters that aren't printed. Within the by-law itself, paragraph g) says the attic vents are "required by clause (c)". Clause (c) is mechanical ventilation of rooms. The attic rule is (f). [Lean check](LondonLaw/Ventilation.lean) · [Details](notes/ventilation.md)
 
 ### 6. Old East Village sign penalties continue the Downtown lettering
 
-[Sign By-law S.-5868-183](https://london.ca/by-laws/sign-law-s-5868-183) bans the same five sign types in two areas: Downtown in 10.3 a) to e), and Old East Village in 10.4 a) to e). Schedule A-18 cites 10.3(a) to (e) and then **10.4(f) to (j)**. Subtracting five from each letter gives the printed paragraph for the same sign type. [Lean proof](LondonLaw/Signs.lean) · [Details](notes/signs.md)
+[Sign By-law S.-5868-183](https://london.ca/by-laws/sign-law-s-5868-183) bans the same five sign types in two areas: Downtown in 10.3 a) to e), and Old East Village in 10.4 a) to e). Schedule A-18 cites 10.3(a) to (e) and then **10.4(f) to (j)**. Subtracting five from each letter gives the printed paragraph for the same sign type. [Lean check](LondonLaw/Signs.lean) · [Details](notes/signs.md)
 
 ### 7. The food-truck rules cite a by-law repealed in 2003
 
-Schedule 16 of the [Business Licensing By-law](https://london.ca/by-laws/business-licensing-law-l-131-16), s. 5.1(c), requires refreshment vehicle operators to follow the by-laws on driving, parking and stopping. Its list names "the Public Nuisance By-law PH-8, or any successor by-law". [PH-8 was repealed in 2003](https://london.ca/by-laws/smoke-free-public-places-law-ph-10) by the smoking by-law, PH-10, s. 18, before the Business Licensing By-law was passed in December 2017, and the current consolidation still prints the number. London's [Public Nuisance By-law is PH-18](https://london.ca/by-laws/public-nuisance-law-ph-18), passed in 2012. On the City's page, the words "Public Nuisance By-law PH-8" link to the PH-18 page, so the intent looks clear. AMPS item A-5 #107 attaches a $500 penalty to breaking the schedule's operator requirements. [Lean proof](LondonLaw/StaleReferences.lean) · [Details](notes/stale-references.md)
+Schedule 16 of the [Business Licensing By-law](https://london.ca/by-laws/business-licensing-law-l-131-16), s. 5.1(c), requires refreshment vehicle operators to follow the by-laws on driving, parking and stopping. Its list names "the Public Nuisance By-law PH-8, or any successor by-law". [PH-8 was repealed in 2003](https://london.ca/by-laws/smoke-free-public-places-law-ph-10) by the smoking by-law, PH-10, s. 18, before the Business Licensing By-law was passed in December 2017, and the current consolidation still prints the number. London's [Public Nuisance By-law is PH-18](https://london.ca/by-laws/public-nuisance-law-ph-18), passed in 2012. On the City's page, the words "Public Nuisance By-law PH-8" link to the PH-18 page, so the intent looks clear. AMPS item A-5 #107 attaches a $500 penalty to breaking the schedule's operator requirements. [Lean check](LondonLaw/StaleReferences.lean) · [Details](notes/stale-references.md)
 
 ### 8. Pool fences must meet a section of a by-law repealed in 2008
 
-The [Swimming Pool Fence By-law PS-5](https://london.ca/by-laws/swimming-pool-fence-swimming-pool-regulation-law-ps-5), s. 3.11, bans pool fences that don't meet section 2.16 of Fence By-law PS-1. The [Fence By-law PS-6](https://london.ca/by-laws/fence-law-ps-6) repealed PS-1 when it passed on June 9, 2008, and PS-6 has no section 2.16, because its Part 2 runs 2.1 to 2.5. AMPS Schedule A-13 items 26 to 28 attach $350 penalties to s. 3.11. [Lean proof](LondonLaw/StaleReferences.lean) · [Details](notes/stale-references.md)
+The [Swimming Pool Fence By-law PS-5](https://london.ca/by-laws/swimming-pool-fence-swimming-pool-regulation-law-ps-5), s. 3.11, bans pool fences that don't meet section 2.16 of Fence By-law PS-1. The [Fence By-law PS-6](https://london.ca/by-laws/fence-law-ps-6) repealed PS-1 when it passed on June 9, 2008, and PS-6 has no section 2.16, because its Part 2 runs 2.1 to 2.5. AMPS Schedule A-13 items 26 to 28 attach $350 penalties to s. 3.11. [Lean check](LondonLaw/StaleReferences.lean) · [Details](notes/stale-references.md)
 
 ### 9. Property standards officers are appointed to enforce a repealed by-law
 
@@ -93,12 +93,23 @@ Every finding is a mismatch between printed numbers or words. Whether any penalt
 - AMPS s. 10.1 applies Part VI of Ontario's Legislation Act, 2006 to the AMPS By-law. Part VI includes the rule that a reference to a replaced provision is read as the replacement. That Part is written for Acts and regulations, and the Act's definition of regulation leaves out municipal by-laws. How far s. 10.1 carries the rule is a legal question.
 - Several clauses add "or any successor by-law", and the food-truck clause is an open list.
 
+## What Lean does and doesn't do
+
+Lean is a proof checker. Here it is used for much less than formalizing London's law, and the name of the repository oversells it.
+
+- **The by-laws are stored as data, not meaning.** The Lean files hold section numbers, paragraph letters coded as numbers, by-law numbers as strings, and short labels for what each offence is about. They were generated from the extracted text or typed in by hand. Nothing in Lean represents what a rule requires or forbids.
+- **The theorems are checks on that data.** They say that a cited letter isn't in a section's list, that subtracting two makes a run of letters line up, or that a number is on the list of repealed by-laws. For the penalty citations, the Python checker computes the same verdicts. Lean is a second, independent computation, nothing more.
+- **Lean found none of the problems.** The missing citations came from comparing the extracted text with the schedules. The wrong paragraphs and the wording errors came from people and AI agents reading both texts. Each finding was then checked against the City's pages.
+- **The risk is in the extraction and the hand-typed facts.** The first two releases had checked proofs that 30 citations miss. Two of those came from the extractor dropping list numbers, and Lean couldn't see that, because it checks the extracted data, not the page. The audits that read the pages caught it.
+
+Read this as a reproducible audit of the citations, with Lean as a recheck of the counting. Encoding what the by-laws mean would be a different and much larger project, and it would still rest on someone reading the text correctly.
+
 ## What is covered?
 
 | Source | Coverage and result |
 | --- | --- |
 | [City by-law index](https://london.ca/by-laws), retrieved December 9, 2026 | All **76** pages the index links: its 75 by-law entries, plus the Consolidated Tree Protection By-law listed under the Tree Protection entry. Each has its consolidation date, where the text was found on the page, its length and the SHA-256 of the extracted text. [data/bylaw-index.csv](data/bylaw-index.csv) |
-| [AMPS By-law A-54](https://london.ca/by-laws/administrative-monetary-penalty-system-amps-law-54), consolidation of June 23, 2026 | **29** schedules, **31** designated by-laws, **1,031** rows and **1,050** provision citations, checked against **449** cited sections. Lean recomputes every verdict. The 47 rows found wrong by reading are listed with notes. [notes/penalties.md](notes/penalties.md) |
+| [AMPS By-law A-54](https://london.ca/by-laws/administrative-monetary-penalty-system-amps-law-54), consolidation of June 23, 2026 | **29** schedules, **31** designated by-laws, **1,031** rows and **1,050** provision citations, checked against **449** cited sections. Lean recomputes every verdict from the extracted data. The 47 rows found wrong by reading are listed with notes. [notes/penalties.md](notes/penalties.md) |
 | Repeal clauses in all 76 pages | The extractor lists every page that names a by-law number that another page repeals. All **16** hits are classified by hand. 7 are stale, and 1 is a mislabelled heading. [data/repeal-reference-review.csv](data/repeal-reference-review.csv) |
 | [Idling Control By-law PH-15](https://london.ca/by-laws/idling-control-law-ph-15) | The two-minute limit applies on the closed range 5°C to 27°C. Transit vehicles get five minutes, with no limit stated while passengers board or leave, and fifteen at a layover or stopover. [notes/idling.md](notes/idling.md) |
 
@@ -114,10 +125,10 @@ python3 tools/amps_check.py --check
 lake build
 ```
 
-The Python step regenerates [the Lean data module](LondonLaw/Penalties/Data.lean) and [results](results/) from `data/` and fails if they differ from the committed files. It also fails if the hand-written notes ([exceptions](data/amps-exception-notes.csv), [wording review](data/amps-wording-review.csv), [repeal review](data/repeal-reference-review.csv)) don't match the data exactly. The Lean build re-checks every citation by kernel computation. The combined `summary_checked` theorem depends on no axioms.
+The Python step regenerates [the Lean data module](LondonLaw/Penalties/Data.lean) and [results](results/) from `data/` and fails if they differ from the committed files. It also fails if the hand-written notes ([exceptions](data/amps-exception-notes.csv), [wording review](data/amps-wording-review.csv), [repeal review](data/repeal-reference-review.csv)) don't match the data exactly. The Lean build recomputes every verdict from the extracted data, and the combined `summary_checked` theorem depends on no axioms. Neither step looks at the City's pages.
 
 **Audit it independently.** [AUDIT.md](AUDIT.md) is a prompt for an AI agent. It has the agent rebuild the checks, verify every headline claim against the City's pages, check the facts encoded in the proofs, and look for anything the audit missed or overstated. It returns a report with a verdict for each claim.
 
-**What a proof establishes.** Lean can establish that a cited paragraph label isn't in the extracted list for a section, or that shifting a letter makes a list of citations match. A person still has to check the extraction against the page, read the words and decide what applies to a real penalty notice. This is an independent research repository, not legal advice or an official consolidation.
+This is an independent research repository, not legal advice or an official consolidation.
 
 [Original code under MIT](LICENSE) · [Sources, credits and reuse](NOTICE.md)
