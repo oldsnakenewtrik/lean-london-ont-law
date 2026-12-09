@@ -1,11 +1,6 @@
 amps_schedule,row,item,bylaw,cited,finding,printed_labels_in_section,note
 A-4,1,1,PW-15,3.1,number_printed_twice,[number printed 2 times],"PW-15 prints 3.1 twice: the refuse prohibition in Part 3, and a numbered rule in the refuse storage requirements earlier in the by-law."
 A-4,14,14,PW-15,3.14,section_absent,(section not printed),"Part 3 of PW-15 ends at 3.13. The administrative-regulations offence is 3.13, and items 12 and 13 are also one section off (see notes/yard-lot.md)."
-A-5,65,65,L.-131-16,"Schedule 5, 3.1",number_printed_twice,a b c [number printed 2 times],"Schedule 5 prints 3.1 twice: the licence requirement, and the first of the signage standards printed later in the schedule."
-A-5,85,85,L.-131-16,"Schedule 12, 3.1",number_printed_twice,a i ii iii iv [number printed 2 times],"Schedule 12 prints 3.1 twice: the licence requirement, and the first of the signage standards printed later in the schedule."
-A-5,91,91,L.-131-16,"Schedule 14, 3.1",number_printed_twice,[number printed 2 times],"Schedule 14 prints 3.1 twice: the licence requirement, and the list of animals permitted for sale printed later in the schedule."
-A-5,92,92,L.-131-16,"Schedule 14, 4.1",number_printed_twice,a b c d i ii [number printed 2 times],"Schedule 14 prints 4.1 twice: the prohibition on acquiring dogs, and the requirements for the posted list printed later in the schedule."
-A-5,107,107,L.-131-16,"Schedule 16, 5",number_printed_twice,[number printed 2 times],"Schedule 16 prints 5 twice: 5.0 Operator Requirements, and a later rule on new locations."
 A-5,110,110,L.-131-16,7.1(i),paragraph_absent,a b c d,"Part 7, s. 7.1 prints (a) to (d), the contents of a licence. Compliance with other laws is 7.2 i), which item 148 cites."
 A-5,135,135,L.-131-16,(empty cell),no_provision,,The provision cell is empty. The wording refers to a by-law regulation 'to wit'.
 A-5,136,136,L.-131-16,(empty cell),no_provision,,The provision cell is empty. The wording refers to an administrative regulation 'to wit'.
@@ -37,5 +32,3 @@ A-19,68,68,L.-130-71,"Schedule 2, 2.6(d)",paragraph_absent,a b c,"Schedule 2, s.
 A-19,77,77,L.-130-71,"Schedule 2, 2.7(j)",paragraph_absent,a b c d e f g h i,"Schedule 2, s. 2.7 prints a) to i)."
 A-19,79,79,L.-130-71,"Schedule 2, 2.8(b)",paragraph_absent,a,"Schedule 2, s. 2.8 prints a) only, the owner plate rule this item names. Item 78 cites 2.8(a) for a security camera."
 A-19,124,124,L.-130-71,"Schedule 3, 3.2",section_absent,(section not printed),Schedule 3 prints 3.0 and 3.1 only.
-A-22,21,21,S-1,2.13(1),paragraph_unnumbered,,2.13 prints two paragraphs without (1) and (2).
-A-22,22,22,S-1,2.13(2),paragraph_unnumbered,,2.13 prints two paragraphs without (1) and (2).

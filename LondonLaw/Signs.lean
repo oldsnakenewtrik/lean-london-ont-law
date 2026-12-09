@@ -8,6 +8,12 @@ See `notes/signs.md`.
 Section 10.3 (Downtown Business Improvement Area) and section 10.4 (Old East Village
 Community Improvement Area) each prohibit the same five sign types, lettered a) to e).
 The schedule cites 10.3(a) to (e) and then 10.4(f) to (j). Letters are numbered a = 1.
+
+The model records only the five prohibited sign types and their letters. It leaves out the
+size limit on sidewalk signs in b) and the exceptions in 10.3.1 to 10.3.3 and 10.4.1 to
+10.4.3, which allow mobile, inflatable and read-o-graph signs for special events held by a
+charity or non-profit organization. Those matter to whether a given sign breaks the rule,
+not to which letter the schedule should cite.
 -/
 namespace LondonLaw.Signs
 

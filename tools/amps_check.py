@@ -13,8 +13,10 @@ Inputs (all in data/):
   amps-provisions.csv           every provision cited in Schedules A-2 to A-30, keyed by
                                 schedule and row (item numbers repeat in Schedule A-17)
   amps-exception-notes.csv      a human note for every row that doesn't resolve
-  amps-wording-review.csv       resolving citations read by hand and found to land on a
-                                paragraph about something else
+  amps-wording-review.csv       rows whose citations all resolve, read by hand and found
+                                wrong: the provision (Column 3) lands on a paragraph about
+                                something else, or the short form wording (Column 2)
+                                misstates the rule
   repeal-references.csv         pages that name a by-law number another page repeals
   repeal-reference-review.csv   a human classification of each of those references
 
@@ -24,6 +26,7 @@ import argparse
 import csv
 import io
 import json
+import re
 from collections import Counter, OrderedDict
 from pathlib import Path
 
@@ -32,7 +35,14 @@ DATA = ROOT / 'data'
 STATUS = {'absent': 0, 'printed': 1, 'no_text': 2}
 FINDINGS = {'section_absent', 'paragraph_absent', 'section_unheaded', 'section_unnumbered',
             'paragraph_unnumbered', 'number_printed_twice', 'no_provision'}
-REPEAL_CLASSES = {'repeal_clause', 'transition', 'history', 'stale_with_successor_clause', 'stale'}
+# What a hand reading found wrong with a resolving citation, and which schedule column is wrong.
+WORDING_KINDS = {
+    'wrong_paragraph': 'provision',  # Column 3 cites a printed paragraph about another subject
+    'reversed_duty': 'wording',      # Column 2 states the opposite of the rule
+    'wrong_condition': 'wording',    # Column 2 states a different condition from the rule
+    'wrong_measure': 'wording',      # Column 2 gives the rule's measure as a different dimension
+}
+REPEAL_CLASSES = {'repeal_clause', 'transition', 'history', 'stale_with_successor_clause', 'stale', 'label_error'}
 
 
 def read_csv(name):
@@ -42,13 +52,17 @@ def read_csv(name):
 
 def label_code(s):
     """Injective code for a paragraph label: numerals keep their value (< 1000),
-    letter labels become 1000 + their bijective base-27 value."""
-    if s.isdigit():
+    letter labels become 1000 + their bijective base-27 value.
+    Numerals with a leading zero ("01") are rejected, so two different
+    printed labels can never share a code."""
+    if re.fullmatch(r'[0-9]+', s):
+        if s != str(int(s)):
+            raise ValueError(f'numeric label with a leading zero: {s!r}')
         n = int(s)
         if n >= 1000:
             raise ValueError(f'numeric label too large: {s}')
         return n
-    if not s.isalpha() or not s.islower():
+    if not re.fullmatch(r'[a-z]+', s):
         raise ValueError(f'unexpected label: {s!r}')
     v = 0
     for ch in s:
@@ -206,9 +220,14 @@ def generate():
 
     wording = read_csv('amps-wording-review.csv')
     for w in wording:
-        r = by_row.get((w['amps_schedule'], w['row']))
-        if r is None or r[3] != 'resolves' or r[2]['p']['item'] != w['item']:
-            raise ValueError(f'wording review row does not name a resolving citation: {w}')
+        # A row can hold several citations (A-28 item 4 holds 18). Every one must resolve.
+        cells = [x for x in results if (x[2]['p']['amps_schedule'], x[2]['p']['row']) == (w['amps_schedule'], w['row'])]
+        if not cells or any(x[3] != 'resolves' for x in cells) or cells[0][2]['p']['item'] != w['item']:
+            raise ValueError(f'wording review row does not name a row whose citations all resolve: {w}')
+        if w['kind'] not in WORDING_KINDS or w['wrong_column'] != WORDING_KINDS[w['kind']]:
+            raise ValueError(f'wording review row has an unknown kind or column: {w}')
+        if w['strength'] not in ('clear', 'weak'):
+            raise ValueError(f'wording review row has an unknown strength: {w}')
     if len({(w['amps_schedule'], w['row']) for w in wording}) != len(wording):
         raise ValueError('duplicate wording review row')
 
@@ -242,8 +261,14 @@ def generate():
         ('unresolved_by_finding', dict(sorted(Counter(notes[k]['finding'] for k in unresolved_rows).items()))),
         ('unresolved_by_bylaw', dict(sorted(Counter(tname[x[0][0]]['bylaw_number'] for x in results
                                                     if x[3] == 'unresolved').items()))),
-        ('resolving_but_wrong_paragraph_found_by_reading',
-         dict(sorted(Counter(w['strength'] for w in wording).items()))),
+        ('resolving_but_found_wrong_by_reading', OrderedDict([
+            ('rows', len(wording)),
+            ('clear', sum(1 for w in wording if w['strength'] == 'clear')),
+            ('weak', sum(1 for w in wording if w['strength'] == 'weak')),
+            ('wrong_provision_column', sum(1 for w in wording if w['wrong_column'] == 'provision')),
+            ('wrong_wording_column', sum(1 for w in wording if w['wrong_column'] == 'wording')),
+            ('by_kind', dict(sorted(Counter(w['kind'] for w in wording).items()))),
+        ])),
         ('sections_in_inventory', len(groups)),
         ('repeal_references', len(refs)),
         ('repeal_references_by_classification', dict(sorted(Counter(r['classification'] for r in review).items()))),

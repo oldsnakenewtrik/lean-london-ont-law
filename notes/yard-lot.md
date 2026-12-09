@@ -9,8 +9,12 @@ Open the [Yard and Lot Maintenance By-law PW-15](https://london.ca/by-laws/yard-
 | 13 | 3.13 | Contravene a Work Order or Order to Discontinue | 3.13 Failure to comply with Administrative Regulations |
 | 14 | 3.14 | Fail to comply with administrative regulations | *(nothing; Part 3 ends at 3.13 and Part 4 begins)* |
 
-Items 1 to 11 match their sections. From item 12 the schedule is one number ahead. One possible explanation is that an earlier by-law printed "attempt to obstruct" as its own section. No earlier version was consulted, so that is unverified. All four items carry the same $300 penalty, so the amounts are unaffected. The citations on a penalty notice would be wrong.
+Items 1 to 11 cite the section on their subject. From item 12 the schedule is one number ahead. All four items carry the same $300 penalty, so the amounts are unaffected. No penalty notice was examined, so whether any notice carried these numbers isn't known.
 
-[LondonLaw/YardLot.lean](../LondonLaw/YardLot.lean) records the offences each printed section creates and the offence each item names. It proves that items 1 to 11 match, that 3.14 is not printed, that items 12 and 13 cite sections creating different offences, and that lowering items 12 to 14 by one makes all fourteen match.
+How the offset arose isn't established. The first release suggested that an earlier by-law printed "attempt to obstruct" as its own section. The second audit reported an earlier City schedule that already grouped obstruction and attempted obstruction under one section, which cuts against that guess. The suggestion has been withdrawn.
+
+A matching subject isn't matching wording. Item 6 reads "Fail to enclose excavation with temporary barrier (122cm / 48 inches) deep". Section 3.6 requires a temporary barrier "at least 122 centimetres (48 inches) in height". The section is right and the wording gives the measure as the wrong dimension, so a reader could take it for a depth threshold for the excavation.
+
+[LondonLaw/YardLot.lean](../LondonLaw/YardLot.lean) records the offences each printed section creates and the offence each item names. It proves that items 1 to 11 cite the section on their subject, that 3.14 is not printed, that items 12 and 13 cite sections creating different offences, and that lowering items 12 to 14 by one makes the subjects of all fourteen match. It also records item 6's measure and proves that it names the same 122 cm as a different dimension. It records nothing else about the wording, conditions or exceptions.
 
 Item 12's wording also reads "Attempt to hinder of obstruct officer".

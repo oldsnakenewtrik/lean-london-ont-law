@@ -9,15 +9,14 @@
   "provision_citations": 1050,
   "target_text_not_posted": 0,
   "checked": 1050,
-  "resolve": 1012,
+  "resolve": 1019,
   "resolve_after_notation_normalization": 15,
   "cells_read_with_a_correction": 1,
-  "unresolved": 30,
-  "section_number_printed_more_than_once": 8,
-  "unresolved_rows": 30,
+  "unresolved": 28,
+  "section_number_printed_more_than_once": 3,
+  "unresolved_rows": 28,
   "unresolved_by_finding": {
     "paragraph_absent": 24,
-    "paragraph_unnumbered": 2,
     "section_absent": 3,
     "section_unnumbered": 1
   },
@@ -27,17 +26,26 @@
     "L.-131-16": 1,
     "PH-12": 1,
     "PW-15": 1,
-    "S-1": 2,
     "S.-5868-183": 6
   },
-  "resolving_but_wrong_paragraph_found_by_reading": {
-    "clear": 32,
-    "weak": 2
+  "resolving_but_found_wrong_by_reading": {
+    "rows": 47,
+    "clear": 43,
+    "weak": 4,
+    "wrong_provision_column": 38,
+    "wrong_wording_column": 9,
+    "by_kind": {
+      "reversed_duty": 4,
+      "wrong_condition": 4,
+      "wrong_measure": 1,
+      "wrong_paragraph": 38
+    }
   },
   "sections_in_inventory": 449,
   "repeal_references": 16,
   "repeal_references_by_classification": {
-    "history": 2,
+    "history": 1,
+    "label_error": 1,
     "repeal_clause": 6,
     "stale": 4,
     "stale_with_successor_clause": 3,
