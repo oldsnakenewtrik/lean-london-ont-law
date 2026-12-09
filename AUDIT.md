@@ -1,6 +1,6 @@
 # Audit prompt
 
-You are auditing **lean-london-law**, a repository that claims to find errors in the posted by-laws of the City of London, Ontario, and backs some of them with Lean 4 proofs. Your job is to find out whether its claims are true. Try to prove them wrong. Don't trust the repository's notes, data or proofs: go to the City's pages and check. A claim you cannot check is reported as unchecked, not as confirmed.
+You are auditing **lean-london-law**, a repository that claims to find errors in the posted by-laws of the City of London, Ontario, and re-checks some of its counts with Lean 4. Your job is to find out whether its claims are true. Try to prove them wrong. Don't trust the repository's notes, data or proofs: go to the City's pages and check. A claim you cannot check is reported as unchecked, not as confirmed.
 
 ## Ground rules
 

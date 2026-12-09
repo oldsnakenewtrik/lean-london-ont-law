@@ -20,4 +20,4 @@ For every row, the cited letter minus two is the paragraph on the item's subject
 
 **A second problem inside the by-law.** Paragraph g) reads "the vents required by clause (c) may be roof, eave or gable-end type". Clause (c) is mechanical ventilation of rooms. The vents are required by clause (f). This audit hasn't traced how the cross-reference came about.
 
-[LondonLaw/Ventilation.lean](../LondonLaw/Ventilation.lean) proves that items 95 to 101 land on a printed paragraph about another subject, that 102 and 103 cite letters that aren't printed, that subtracting two repairs all nine, and that clause (c) is not the attic clause.
+[LondonLaw/Ventilation.lean](../LondonLaw/Ventilation.lean) takes the paragraph subjects as typed in from the two texts and checks that items 95 to 101 land on a printed paragraph about another subject, that 102 and 103 cite letters that aren't printed, that subtracting two repairs all nine, and that clause (c) is not the attic clause.
